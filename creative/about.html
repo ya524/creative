@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background-image: url('https://s.panlai.com/zb_users/upload/2025/03/bizhihui_com_202503311743420737393328.jpg-pcthumbs');
+            background-size: 120% 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* 设置背景透明度 */
+            background-color: rgba(255, 255, 255, 0.7);
+             background-attachment: fixed; /* 固定背景，防止滚动时背景移动 */
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .back-button {
+            background-color: #1E90FF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .back-button:hover {
+            background-color: #0066cc;
+        }
+          /* 图片容器样式 */
+        .image-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* 图片样式 */
+        .image-container img {
+            width: 32%; /* 每张图片占32%宽度，留出间距 */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='index.html'">返回首页</button>
+        <h1>关于我们</h1>
+        <p>这里是关于我们的详细介绍...</p>
+        <p>我们是一家专注于创新技术的公司，致力于为客户提供优质的产品和服务。</p>
+
+         <!-- 插入三张图片 -->
+        <div class="image-container">
+            <img src="https://bpic.588ku.com/back_origin_min_pic/23/07/02/68e1d7b61e5d17cb6da2ed18c96a955c.jpg!/fw/750/quality/99/unsharp/true/compress/true" alt="图片1">
+            <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.lHZbn61sPUEkrBdCzRi5bwHaE7?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="图片2">
+            <img src="https://www.pgl-world.com/images/new/2019011702.jpg" alt="图片3">
+        </div>
+    </div>
+    </div>
+</body>
+</html>

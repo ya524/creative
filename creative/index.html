@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATIVE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 50px 0 50px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            /* 设置背景图片 */
+            background-image: url('https://s.panlai.com/zb_users/upload/2025/03/bizhihui_com_202503311743420737393328.jpg-pcthumbs');
+            background-size: 120% 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+        }
+        
+        .slider-container {
+            width: 80%;
+            max-width: 800px;
+            height: 300px;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slider {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            animation: slide 20s infinite;
+        }
+        
+        .slide {
+            width: 20%;
+            height: 100%;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            18% { transform: translateX(0); }
+            20% { transform: translateX(-20%); }
+            38% { transform: translateX(-20%); }
+            40% { transform: translateX(-40%); }
+            58% { transform: translateX(-40%); }
+            60% { transform: translateX(-60%); }
+            78% { transform: translateX(-60%); }
+            80% { transform: translateX(-80%); }
+            98% { transform: translateX(-80%); }
+            100% { transform: translateX(0); }
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0 0.5cm 0; /* 距离底部0.5cm */
+        }
+        
+        .button {
+            width: 120px;
+            height: 120px;
+            background-color: #1E90FF;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(30, 144, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(30, 144, 255, 0.8);
+        }
+        
+        .button:active {
+            transform: scale(0.95);
+        }
+        
+        .button-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .label {
+            text-align: center;
+            margin: 20px 0 30px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        h1 {
+            background-color: transparent;
+            padding: 0;
+            margin: 10px 0;
+            font-weight: bold;
+            color:#5284b5;
+            text-shadow: 
+                -2px -2px 0 #fefefe,  
+                2px -2px 0 #fefefe,
+                -2px 2px 0 #fefefe,
+                2px 2px 0 #fefefe;
+            font-size: 64px;
+            text-align: center;
+        }
+        
+        h1:first-child {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <h1>welcome to my world</h1>
+        <h1>A creative world</h1>
+        <p></p>
+        
+        <div class="label">点击下方按钮了解更多</div>
+        
+        <!-- 自动滚动图片展示 -->
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="https://www.hbnu.edu.cn/_upload/article/images/f4/de/cbbca6f84d5bb114f8e29676e8e6/2e8a0406-a694-42a2-8cd8-42d2eeb594d8_d.png" alt="展示图片1">
+                </div>
+                <div class="slide">
+                    <img src="https://lswh.lcu.edu.cn/images/content/2022-10/20221004230943083000.jpg" alt="展示图片2">
+                </div>
+                <div class="slide">
+                    <img src="https://ts1.tc.mm.bing.net/th/id/R-C.575d7c59bcbbaf648a2bda7bfdf1dd73?rik=fKYHbZ5KO07J4w&riu=http%3a%2f%2fee.gzu.edu.cn%2f_upload%2farticle%2fimages%2f1e%2f68%2f84a6b62d42068026373ee9e83cf9%2fc91131df-dab9-42cf-a78a-8cb925f3c352.jpg&ehk=37qa57hl9ptaIWAipntLlDm6BVQAnsBjPGUDKo2de%2bc%3d&risl=&pid=ImgRaw&r=0" alt="展示图片3">
+                </div>
+                <div class="slide">
+                    <img src="https://tse1-mm.cn.bing.net/th/id/OIP-C.URV5lwn3-WszWjTxTk_a7gHaFj?w=245&h=184&c=7&r=0&o=7&cb=12&dpr=1.5&pid=1.7&rm=3" alt="展示图片4">
+                </div>
+                <div class="slide">
+                    <img src="https://bpic.588ku.com/back_origin_min_pic/23/07/02/68e1d7b61e5d17cb6da2ed18c96a955c.jpg!/fw/750/quality/99/unsharp/true/compress/true" alt="展示图片5">
+                </div>
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <div>
+                <div class="button" onclick="navigateTo('about.html')">
+                    <div class="button-text">关于我们</div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="button" onclick="navigateTo('product.html')">
+                    <div class="button-text">产品介绍</div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="button" onclick="navigateTo('contact.html')">
+                    <div class="button-text">联系我们</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+           window.location.href = page;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品介绍</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background-image: url('https://s.panlai.com/zb_users/upload/2025/03/bizhihui_com_202503311743420737393328.jpg-pcthumbs');
+            background-size: 120% 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* 设置背景透明度 */
+            background-color: rgba(255, 255, 255, 0.7);
+             background-attachment: fixed; /* 固定背景，防止滚动时背景移动 */
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .back-button {
+            background-color: #1E90FF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .back-button:hover {
+            background-color: #0066cc;
+        }
+           /* 图片容器 */
+        .image-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* 可点击图片样式 */
+        .clickable-image {
+            width: 300px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .clickable-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 放大图片的模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            cursor: pointer;
+            transform: scale(2); /* 放大2倍 */
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .zoom-instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='index.html'">返回首页</button>
+        <h1>产品介绍</h1>
+        <p>这里是我们产品的详细介绍...</p>
+        <ul>
+            <li>产品A - 功能强大，性能卓越</li>
+            <li>产品B - 设计精美，用户体验优秀</li>
+            <li>产品C - 性价比高，广受好评</li>
+        </ul>
+         <!-- 可点击图片 -->
+        <div class="image-container">
+            <img id="myImg" class="clickable-image" 
+                 src="https://img.shetu66.com/2023/12/04/1701663040238294.jpg" 
+                 alt="产品展示图">
+        </div>
+    </div>
+    
+    <!-- 图片放大模态框 -->
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+        // 获取模态框元素
+        var modal = document.getElementById("myModal");
+        var img = document.getElementById("myImg");
+        var modalImg = document.getElementById("img01");
+        var span = document.getElementsByClassName("close")[0];
+        
+        // 点击图片时显示模态框
+        img.onclick = function(){
+            modal.style.display = "flex";
+            modalImg.src = this.src;
+        }
+        
+        // 点击关闭按钮时隐藏模态框
+        span.onclick = function() { 
+            modal.style.display = "none";
+        }
+        
+        // 点击模态框外部时隐藏模态框
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+         // 点击模态框外部时隐藏模态框
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // 拖拽功能
+        let isDragging = false;
+        let startX, startY, initialX, initialY;
+        
+        modalImg.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            initialX = modalImg.offsetLeft;
+            initialY = modalImg.offsetTop;
+            modalImg.style.cursor = 'grabbing';
+            e.preventDefault();
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                modalImg.style.left = initialX + dx + 'px';
+                modalImg.style.top = initialY + dy + 'px';
+            }
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            modalImg.style.cursor = 'move';
+        });
+        
+        // 防止鼠标移出模态框时仍然拖拽
+        modal.addEventListener('mouseleave', () => {
+            isDragging = false;
+            modalImg.style.cursor = 'move';
+        });
+        
+        // 滚轮缩放功能
+        modalImg.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const scaleAmount = e.deltaY > 0 ? 0.9 : 1.1;
+            const currentTransform = window.getComputedStyle(modalImg).transform;
+            let currentScale = 1;
+            
+            if (currentTransform !== 'none') {
+                const matrix = new DOMMatrix(currentTransform);
+                currentScale = matrix.a;
+            }
+            
+            const newScale = currentScale * scaleAmount;
+            // 限制缩放范围
+            if (newScale > 0.5 && newScale < 10) {
+                modalImg.style.transform = `scale(${newScale})`;
+            }
+        });
+    </script>
+    </div>
+</body>
+</html>
